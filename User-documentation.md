@@ -9,6 +9,7 @@
 4. Verify installation by right-clicking on a folder and navigate to "send-to", and look for "sort_by_slate"
 
 ![verify_step](https://github.com/user-attachments/assets/a45502ff-db3a-4ede-82f3-3a0158e1f038)
+
 5. Congrats! The tool is ready for use.
 
 ***
