@@ -27,4 +27,4 @@ At the end of a long shoot-day, wranglers often have to spend their personal tim
 ## Get started
 
 Let's go over to our user quick-start section, install and start using this to sort your own data -> [User documentation](url)  
-For developers looking to expand or add to this tool, please take a look at my developer documentation -> [Developer documentation](url)
+For developers looking to expand or add to this tool, please take read more here -> [Developer documentation](url)
