@@ -5,5 +5,11 @@
 Slate sorter is a new tool created for on-set VFX Data Wranglers and Capture TD's. After capture is complete, data is still needing to be mulled over and sorted for ingestion. This tool allows users to quickly take pre-sorted data and structures them by slate, removing the need to manually create folders and move items around.
 ***
 
-## Features
-Along with this sorted data, users can decide if they would like a shoot report, listing the day's set-ups and easily visualise what data was and wasn't captured.
+## Compatability
+OS: Windows (iOS & Linux pending)
+***
+## Key Features
+* Quickly sort data
+* Marks data for ingestion
+* Generates shoot_day report
+* Easily visualizes capture from the day
