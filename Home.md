@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Slate sorter is a new tool created for on-set VFX Data Wranglers and Capture TD's,. After capture is complete, data is still needing to be mulled over and sorted for ingestion. This tool allows users to quickly take pre-sorted data and make them organised by slate, removing the need to manually create folders and move items around.
+Slate sorter is a new tool created for on-set VFX Data Wranglers and Capture TD's. After capture is complete, data is still needing to be mulled over and sorted for ingestion. This tool allows users to quickly take pre-sorted data and structures them by slate, removing the need to manually create folders and move items around.
 ***
 
 ## Features
