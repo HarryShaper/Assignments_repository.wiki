@@ -1,4 +1,4 @@
-![main_poster_sort_by_slate](https://github.com/user-attachments/assets/c72da70b-4cbb-4823-95a9-8066ce44f0a2)
+![main_poster_sort_by_slate](https://github.com/user-attachments/assets/2c873cfe-2a64-4a4e-9f91-fbdefeb62499)
 
 ## Introduction
 
