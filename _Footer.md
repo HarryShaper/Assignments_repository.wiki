@@ -1,0 +1,1 @@
+**Slate-Sort** is a new tool created for VFX Data Wranglers, tasking with managing large quanitities of photographic data on-set.
