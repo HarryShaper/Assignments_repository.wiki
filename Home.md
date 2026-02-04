@@ -27,4 +27,4 @@ At the end of a long shoot-day, wranglers often have to spend their personal tim
 ## Get started
 
 Let's go over to our user quick-start section, install and start using this to sort your own data -> [User documentation](https://github.com/HarryShaper/Assignments_repository/wiki/User-documentation-(Quick%E2%80%90start))  
-For developers looking to expand or add to this tool, please take read more here -> [Developer documentation](url)
+For developers looking to expand or add to this tool, please take read more here -> [Developer documentation](https://github.com/HarryShaper/Assignments_repository/wiki/Developer-documentation)
