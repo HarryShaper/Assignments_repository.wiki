@@ -1,8 +1,8 @@
 ## Installation
 1. Download the latest version of "Slate Sorter" here -> [DOWNLOAD](url)
-2. Inside of the ShowTools/slateSorter, confirm you have the following files:
+2. You should find a ShowTools folder, and inside of that will be SlateSorter. Open this folder and confirm you have the following files:
 
-<img width="206" height="63" alt="file_requirements" src="https://github.com/user-attachments/assets/83f0bcd8-d5b7-416b-858c-dbd97632346e" />
+![file_structure](https://github.com/user-attachments/assets/3ea9ca86-23ea-45df-92b7-8867676bfe3f)
 
 
 3. Double-click on "slate_sorter_install.bat"
