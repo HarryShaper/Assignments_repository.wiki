@@ -84,3 +84,14 @@ A quick addition at the end of the script that allows the shoot folder to be tag
 This section has a few user settings so this tool can fit into their pipeline a bit better.  
   
 Users can turn the rename on/off by changing the rename variable to "True" or "False". In a similiar manner, they can change the suffix variable to whatever they want in case their pipeline looks for specfic tags for ingestion.
+***
+## generate_report.py
+
+This file will create a .yaml report file for users. I decided to use yaml as it is still fairly readable to humans but can still be used to intergrate with other platforms like shotGrid or fTrack later on.  
+  
+### --Imports--
+This files requires the following modules: os, yaml, getpass, datetime
+* **os** allows to navigate file paths and get file information like byte count (Size in MB and GB)
+* **yaml** allows us create and manipulate yaml file types
+* **getpass** allows us to get information like who the current user is
+* **datetime** allows us to time-stamp this report with date/time info using your PC's clock
