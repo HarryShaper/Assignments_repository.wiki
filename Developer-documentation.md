@@ -18,10 +18,12 @@ Although this is very easy to do manually, this just enables the tool to be inst
 This is a batch/.bat file, meaning that it will perform a set of pre-determined actions when executed.  
 When we right-click on a folder and send it to "sort_by_slate", this is the file that is executed.
 
-This file performs two tasks. First, it defines the shoot_path variable. Second, it calls sort_by_slate.py.
+* **@echo off** simply prevents this text from being display in a command terminal upon execution.  
+* **"%~dp0sort_by_slate.py"** allows us to dynamically point to our python exectuable file by looking in this .bat files current path directory.  
+* **"%~1"** passes the selected file as our first argument for the python script.
 
-While the .py file alone is responsible for performing the sorting process, using this .bat file allows us to quickly and dynamically specify the file path to process. This removes the need to manually open the Python script and copy/paste a file path.  
-<img width="899" height="65" alt="full_script" src="https://github.com/user-attachments/assets/a2f1b060-6089-4981-950e-e4c775c8aaa8" />
+
+<img width="320" height="65" alt="full_script" src="https://github.com/user-attachments/assets/697aeb25-50c8-4c13-bf46-1e2088b783bb" />
 
 
 ***
@@ -58,27 +60,43 @@ This function takes a look into your shoot-day folder and looks for folders, not
 (HDRI, PANO, SET-REF, LIDAR, WIT-CAM, ETC)  
 
 This function allows us to know the full extent of the all shoot-data types we recorded and create those folders later where necessary.  
+
+<img width="493" height="151" alt="define_shoot_data" src="https://github.com/user-attachments/assets/a46101d9-ce0f-4d75-a62e-5f3ae9a84af1" />
+
  
 **2. update_slate_list()**  
 This function will walk through a specified data folder such as "HDRI", and begin to look through each folder name. The first part of the folder name is assumed to be the slate ID, with any descriptions coming after an underscore seperator. For each folder, it will look at the slate ID and add it to our SLATE_LIST constant if it isn't there already. This lets us establish the total amount of unique slate ID's are present in a single data set and add them to our slate list.  
+
+<img width="407" height="137" alt="update_slate_list" src="https://github.com/user-attachments/assets/69ad376d-f67d-4b33-8393-41163115b40d" />
+
   
 **3. get_slates()**  
 This is a very straight forward function. This calls "define_shoot_data()", and then tells us to use the update_slate_list function on each of the data folders:  
 (HDRI, PANO, SET-REF, LIDAR, WIT-CAM, ETC)  
 
+<img width="400" height="85" alt="get_slates" src="https://github.com/user-attachments/assets/9bcf5f14-fa35-40e7-a865-5b65dce07424" />
+
+
 **4. make_slate_folders()**  
-With our other functions, our SLATE_LIST should now be fully populated, our next step is to create those new folders so we can move data into them. Inside of the main shoot-folder, we use the mkdir method create new folders for each of the items in the SLATE_LIST.
+With our other functions, our SLATE_LIST should now be fully populated, our next step is to create those new folders so we can move data into them. Inside of the main shoot-folder, we use the mkdir method create new folders for each of the items in the SLATE_LIST.  
+
+<img width="470" height="106" alt="make_slates" src="https://github.com/user-attachments/assets/02cc2aa2-e551-4c23-9348-c00c6570d90f" />
+
 
 **5. sort_data()**  
 This section is a little more complex than the others but this is where the actual moving of data happens.  
 We start with an empty list called "moves". This list will eventually contain a set of key-value pairs for each folder with data, a source path, and then a destination path.  
   
 We go through each shoot-data folder and find all elements that are directories, knowing that we want to move this item, we use its file-path as the "source_path" variable.  
+
 For the desination path, each item has a new path created based on SHOOT-FOLDER/SLATE/DATA-TYPE/ITEM, an example would look like this:  
 SHOOT_DAY_003/X41A/HDRI/X41A_DEEP_BG  
+
 After we've looped over every dataset in the shoot folder, each folder will have a source path, and a destination path. We then use the shutil module to move each file from source -> destination; thereby sorting all the data into its new correct position.   
   
 Finally, we use a simple for loop to look over the original shoot-data folders and delete them as long as they are empty (Which they now should be).
+
+<img width="558" height="640" alt="sort_data" src="https://github.com/user-attachments/assets/70a30e5f-f409-41b0-b05d-9eea6ad76eab" />
 
 ### --Executions--
 We have now established all of the functions we need to process a shoot-day folder, all we need to do is start calling certain functions.  
@@ -86,13 +104,25 @@ We have now established all of the functions we need to process a shoot-day fold
 First, we call **get_slate()**. This populates our SLATE_LIST constant  
 Secondly, we call **make_slates()**. This will create all of the new slate folders we need to sort data into.  
 Finally, we call **sort_data()**. This will now begin to move all of the datasets into their new folders and then clear the original, and now empty shoot-data folders.  
+
+<img width="577" height="123" alt="executions" src="https://github.com/user-attachments/assets/d99e2eb5-24da-432a-ab6f-45d2f5b6a8f8" />
+
+
 ### --Create report--
 After the sorting process has completed, a user-input field will appear on the command terminal asking if you'd like a report. The user simply responds with "y" or "n". If their answer is yes, we then call **generate_report()** from the "generate_report.py" file.  
+
+<img width="655" height="189" alt="report_file" src="https://github.com/user-attachments/assets/1037459b-78b3-47de-bfd1-6f47f01059e2" />
+
+
 ### --Rename shoot folder--
 A quick addition at the end of the script that allows the shoot folder to be tagged for ingestion.  
 This section has a few user settings so this tool can fit into their pipeline a bit better.  
   
 Users can turn the rename on/off by changing the rename variable to "True" or "False". In a similiar manner, they can change the suffix variable to whatever they want in case their pipeline looks for specfic tags for ingestion.
+
+<img width="644" height="332" alt="rename_shoot_folder" src="https://github.com/user-attachments/assets/f5e06526-92ef-45cb-89c0-9e7233e8f114" />
+
+
 ***
 ## generate_report.py
 
