@@ -20,7 +20,9 @@ When we right-click on a folder and send it to "sort_by_slate", this is the file
 
 This file performs two tasks. First, it defines the shoot_path variable. Second, it calls sort_by_slate.py.
 
-While the .py file alone is responsible for performing the sorting process, using this .bat file allows us to quickly and dynamically specify the file path to process. This removes the need to manually open the Python script and copy/paste a file path.
+While the .py file alone is responsible for performing the sorting process, using this .bat file allows us to quickly and dynamically specify the file path to process. This removes the need to manually open the Python script and copy/paste a file path.  
+<img width="899" height="65" alt="full_script" src="https://github.com/user-attachments/assets/a2f1b060-6089-4981-950e-e4c775c8aaa8" />
+
 
 ***
 ## sort_by_slate.py
@@ -29,16 +31,23 @@ This is the main file where our processing happens, everything else simply enabl
 ### --Imports--
 At the top of our script, we have a few imports to call. This script requires os, shutil, sys, and generate_report.  
 * **os** and **sys** enable us to navigate through our system, walking through folder structures, rename items and create new file-paths.  
-* **shutil** is a very handle module that allows us to easily manipulate files and perform operations like copy/move, we will be using it later to move our files to their new destinations  
+* **shutil** is a very handle module that allows us to easily manipulate files and perform operations like copy/move, we will be using it later to move our files to their new destinations.  
 * **generate_report** is a 3rd party module that I created. At the end of the sorting process, user input will determine if we call the generate_report.py file and create a report of the files we just sorted.  
+
+<img width="308" height="125" alt="imports" src="https://github.com/user-attachments/assets/984d6a79-52a9-40cc-8202-6c17f0877046" />
+
 ### --Constants--
 In our constants, there are 9 lines of code that dynamically gives us our shoot_path and does some basic checks before moving forward.  
 The first 5 lines of code use "sys.argv" to feed us the folder we right-clicked on, which is brought it as sys.argv[1]. However, if it doesn't see that this argument has been provided, it will exit the script.  
   
 The 2nd half of this section checks if the shoot path that we provided is a directory folder, and if not, will exit the script. The sorting script assumes that it is operating on a folder, using this check method means that people can't accidentally select something by accident like a JPG file.  
 
-  
-The only other constant we have is actually an empty list called "SLATE_LIST". This element will eventually become populated with all of the slates used throughout the shoot-day folder, we will use this constant later on to create our new folder structure.
+<img width="563" height="223" alt="dynamic_file_variable" src="https://github.com/user-attachments/assets/7a4d25af-534a-4f35-9b74-5980a603ca18" />
+
+The only other constant we have is actually an empty list called "SLATE_LIST". This element will eventually become populated with all of the slates used throughout the shoot-day folder, we will use this constant later on to create our new folder structure.  
+
+<img width="559" height="95" alt="slate_list_constant" src="https://github.com/user-attachments/assets/60cd1321-d091-4ab1-a5ca-3a535b66d37a" />
+
 
 ### --Functions--
 The functions section is the bulk of our code. Although these functions include doc strings, discuss them in more depth here.  
@@ -95,3 +104,27 @@ This files requires the following modules: os, yaml, getpass, datetime
 * **yaml** allows us create and manipulate yaml file types
 * **getpass** allows us to get information like who the current user is
 * **datetime** allows us to time-stamp this report with date/time info using your PC's clock
+<img width="429" height="94" alt="imports" src="https://github.com/user-attachments/assets/ce81f8b9-a476-4f83-8a34-c30721f1e815" />
+
+### --Functions--
+This entire script is essentially this single function. Although it is quite a lengthy function, it is broken into 4 chunks of code.  
+  
+**- Chunk 1 / Variable fetching -**  
+These lines of code look through the shoot-day filepath and folders, assigning value to a few variables discussing amount of slates, shoot-day number, and location. This will help with the creation of the yaml file aswell as populating some of the shoot-day details.  
+<img width="484" height="190" alt="chunk_01" src="https://github.com/user-attachments/assets/06339671-a687-456a-9b77-40e0a5807612" />
+
+  
+**- Chunk 2 / File size determination -**  
+By walking through each slate folder and their subsequent items, we add the amount of bytes to a variable called, "total_bytes". After this data is collected, we simply do some basic conversion into megabytes and gigabytes to display to the user in a more familiar manner.  
+<img width="601" height="233" alt="chunk_02" src="https://github.com/user-attachments/assets/ce981277-7d86-423f-9988-60efee1e07d5" />
+
+  
+**- Chunk 3 / User info and Date/Time -**  
+This is where we use 2 of our imported modules, "getpass" and "datetime".  
+We simply grab this information and store it variables we can call later when filling in all of the details into the yaml file.  
+<img width="599" height="216" alt="chunk_03" src="https://github.com/user-attachments/assets/5feeb7c9-3de3-4ec3-821b-c5904bc5067f" />
+
+  
+**- Chunk 4 / yaml creation and populating information -**  
+Finally, we use for-loops and f-strings to create a shoot-day report with a time-stamp, author tag, and file count/size for each slate.  
+<img width="771" height="510" alt="chunk_04" src="https://github.com/user-attachments/assets/eee2840f-ee19-4300-bb40-f0871148738d" />
