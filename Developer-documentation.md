@@ -11,6 +11,9 @@ In our case, this will simply create a shortcut to "sort_by_slate.bat", and plac
 
 Although this is very easy to do manually, this just enables the tool to be installed slightly quicker and with less system navigation.
 
+<img width="713" height="460" alt="whole_script" src="https://github.com/user-attachments/assets/3f16b05e-7754-469a-adc3-1b0bdaa33026" />
+
+
 ***
 
 ## sort_by_slate.bat
