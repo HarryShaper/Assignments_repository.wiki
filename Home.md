@@ -3,24 +3,25 @@
 
 ## Introduction
 
-Slate sorter is a new tool created for on-set VFX Data Wranglers and Capture TD's. After capture is complete, data is still needing to be reviewed, organized, and prepared for ingestion. This tool allows users to quickly take pre-sorted data and structures them by slate, removing the need to manually create folders and move files.  
+ShowTools is a new tool created for on-set VFX personel looking to speed up file management and create re-usable workflows. After capture is complete, data is still needing to be reviewed, organized, and prepared for ingestion. This tool allows users to quickly manipulate data-sets whilst easily sorting, renaming and parsing specific folders. ShowTools offers a non-destructive sorting method that allows users to reverse their sort in the event of errors or data changes.
   
-This allows teams to quickly validate, visualize, and prepare a full day's data for ingestion.
+This allows teams to quickly validate, visualize, and prepare a large quantities of data for ingestion.
 ***
 
 ## Compatability
 * OS: Windows 
 * MacOS and Linux support coming soon
 ***
-## Why use slate sorter?
-At the end of a long shoot-day, wranglers often have to spend their personal time sorting through shoot data and preparing it. Although this process can't be fully automated yet, this tool aims to speed it up, reduce errors and serve as a quality of life upgrade.
+## Why use ShowTools?
+At the end of a long shoot-day, wranglers often have to spend their personal time sorting through shoot data and preparing it. As data protocols differ between projects, manually sorting has always been required. Now, you can easily create show profiles that allow data to be sorted in just a few clicks!
 
 ***
 
 ## Key Features
-* Automatically sorts capture data by slate
+* Offers SLATE/ASSET based sorting algorithms
 * Flags and marks data ready for ingestion
-* Generates a shoot-day summary report
+* Reads image metadata such as focal-length for automated renaming.
+* Splits data-sets into RAW/JPEG
 * Provides a clear visual overview of the day’s capture
 
 ***
